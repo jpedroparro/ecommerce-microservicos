@@ -1,0 +1,23 @@
+# Go
+*/vendor/
+*/*.exe
+*/main
+
+# Java
+*/target/
+*/.mvn/
+*.class
+*.jar
+*.war
+
+# Docker
+.env
+
+# IDE
+.idea/
+.vscode/
+*.iml
+
+# OS
+.DS_Store
+Thumbs.db

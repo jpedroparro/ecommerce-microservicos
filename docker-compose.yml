@@ -1,0 +1,42 @@
+services:
+  postgres:
+    image: postgres:latest
+    container_name: postgres-ecommerce
+    environment:
+      POSTGRES_PASSWORD: admin123
+      POSTGRES_DB: ecommerce
+    ports:
+      - "5432:5432"
+
+  servico-clientes:
+    build: ./servico-clientes
+    container_name: servico-clientes
+    environment:
+      DB_HOST: postgres
+    ports:
+      - "8081:8081"
+    depends_on:
+      - postgres
+    restart: on-failure
+
+  servico-produtos:
+    build: ./servico-produtos
+    container_name: servico-produtos
+    environment:
+      DB_HOST: postgres
+    ports:
+      - "8082:8082"
+    depends_on:
+      - postgres
+    restart: on-failure
+
+  servico-pedidos:
+    build: ./servico-pedidos/servico-pedidos
+    container_name: servico-pedidos
+    environment:
+      DB_HOST: postgres
+    ports:
+      - "8083:8083"
+    depends_on:
+      - postgres
+    restart: on-failure
