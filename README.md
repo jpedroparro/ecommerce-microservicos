@@ -141,29 +141,27 @@ POST http://localhost:8083/pedidos
 
 ## Estrutura do projeto
 
+```
 ecommerce/
 ├── docker-compose.yml
-├── servico-clientes/          # Go
+├── servico-clientes/
 │   ├── Dockerfile
 │   ├── main.go
 │   ├── controllers/
 │   ├── models/
 │   └── database/
-├── servico-produtos/          # Go
+├── servico-produtos/
 │   ├── Dockerfile
 │   ├── main.go
 │   ├── controllers/
 │   ├── models/
 │   └── database/
-└── servico-pedidos/           # Java Spring Boot
 └── servico-pedidos/
-├── dockerfile
-├── pom.xml
-└── src/
-└── main/java/com/ecommerce/servico_pedidos/
-├── Model/
-├── controller/
-└── repository/
+    └── servico-pedidos/
+        ├── dockerfile
+        ├── pom.xml
+        └── src/
+```
 
 ---
 
